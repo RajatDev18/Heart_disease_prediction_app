@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+
+        <div class="result-card {{ result_class }}">
+            <div class="result-title">{{ prediction }}</div>
+            <div class="result-details">Probability: {{ probability }}</div>
+        </div>
+
+        <div class="input-summary">
+            <h3>Patient Vitals</h3>
+            <div class="input-grid">
+                <div class="input-item"><strong>Age:</strong> {{ inputs['age'] }}</div>
+                <div class="input-item"><strong>Sex:</strong> {{ 'Male' if inputs['sex'] == '1' else 'Female' }}</div>
+                <div class="input-item"><strong>Chest Pain:</strong> {{ inputs['chest_pain_type'] }}</div>
+                <div class="input-item"><strong>Resting BP:</strong> {{ inputs['resting_bp_s'] }}</div>
+                <div class="input-item"><strong>Cholesterol:</strong> {{ inputs['cholesterol'] }}</div>
+                <div class="input-item"><strong>Fasting BS > 120:</strong> {{ 'Yes' if inputs['fasting_blood_sugar'] ==
+                    '1' else 'No' }}</div>
+                <div class="input-item"><strong>Resting ECG:</strong> {{ inputs['resting_ecg'] }}</div>
+                <div class="input-item"><strong>Max Heart Rate:</strong> {{ inputs['max_heart_rate'] }}</div>
+                <div class="input-item"><strong>Exercise Angina:</strong> {{ 'Yes' if inputs['exercise_angina'] == '1'
+                    else 'No' }}</div>
+                <div class="input-item"><strong>Oldpeak:</strong> {{ inputs['oldpeak'] }}</div>
+                <div class="input-item"><strong>ST Slope:</strong> {{ inputs['ST_slope'] }}</div>
+            </div>
+        </div>
+
+        <a href="/" class="back-link">Make Another Prediction</a>
+    </div>
+</body>
+
+</html>
